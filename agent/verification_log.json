@@ -1,0 +1,58 @@
+[
+{
+  "app": "DealCloud",
+  "pass1": {"auth": "API key", "access": "gated", "mcp": "no", "verdict": "blocked"},
+  "pass2": {"auth": "OAuth2 client-credentials (client_id + apiKey -> bearer token)", "access": "gated", "mcp": "preview (client preview starts July 2026)", "verdict": "partial"},
+  "diff_fields": ["auth", "mcp", "verdict"],
+  "note": "Pass 1 assumed a generic enterprise-CRM API-key pattern. Docs show a full OAuth2 client-credentials flow, a Python/C# SDK, and an MCP server already in client preview -- more buildable than the category stereotype suggested, just gated behind an admin grant.",
+  "score": "1/4"
+},
+{
+  "app": "Pylon",
+  "pass1": {"auth": "OAuth2", "access": "gated", "mcp": "no", "verdict": "partial"},
+  "pass2": {"auth": "Bearer API token (dashboard-issued)", "access": "self-serve", "mcp": "yes (OAuth-only for the MCP surface specifically, separate from the REST token)", "verdict": "buildable"},
+  "diff_fields": ["auth", "access", "mcp", "verdict"],
+  "note": "Pass 1 defaulted to 'most B2B SaaS = OAuth2 + gated'. Actual REST API is a simple dashboard-issued bearer token, self-serve. It also already ships an MCP server (OAuth-only) -- the two auth stories co-exist and pass 1 missed both.",
+  "score": "0/4"
+},
+{
+  "app": "Plain",
+  "pass1": {"auth": "REST API key", "access": "self-serve", "mcp": "no", "verdict": "buildable"},
+  "pass2": {"auth": "API key (Bearer) over GraphQL -- no REST surface at all", "access": "self-serve", "mcp": "yes (official)", "verdict": "buildable"},
+  "diff_fields": ["auth", "mcp"],
+  "note": "Access/verdict were right on pass 1. Missed that the API is GraphQL-only (would matter a lot for how a toolkit is built) and that an official MCP server already exists.",
+  "score": "2/4"
+},
+{
+  "app": "fanbasis",
+  "pass1": {"auth": "API key", "access": "gated", "mcp": "no", "verdict": "partial"},
+  "pass2": {"auth": "API key", "access": "self-serve", "mcp": "no", "verdict": "buildable"},
+  "diff_fields": ["access", "verdict"],
+  "note": "Pass 1 assumed a niche creator-economy payments product would be sales-gated like most payment orchestration platforms. It is actually instant self-serve signup with full SDKs -- the opposite bias from DealCloud/iPayX.",
+  "score": "2/4"
+},
+{
+  "app": "Waterfall.io",
+  "pass1": {"auth": "API key", "access": "self-serve", "mcp": "no", "verdict": "buildable"},
+  "pass2": {"auth": "API key (x-waterfall-api-key header)", "access": "self-serve", "mcp": "no", "verdict": "buildable"},
+  "diff_fields": [],
+  "note": "Full agreement -- included as the control case showing pass 1 isn't wrong by default, just unreliable on gating/MCP existence without a live check.",
+  "score": "4/4"
+},
+{
+  "app": "iPayX",
+  "pass1": {"auth": "merchant API credentials", "access": "gated", "mcp": "no", "verdict": "blocked"},
+  "pass2": {"auth": "none required for basic use; free API key unlocks live provider-rate comparisons", "access": "self-serve", "mcp": "yes (already ships an open MCP server, including a no-key tier)", "verdict": "buildable"},
+  "diff_fields": ["auth", "access", "mcp", "verdict"],
+  "note": "Biggest miss in the sample. The name and 'payments' framing triggered a KYC/merchant-gating assumption; it is actually a narrow FX-audit utility that is MORE agent-native than most of the 100 -- it already has a keyless MCP tier. Category-name pattern-matching failed in the optimistic direction here.",
+  "score": "0/4"
+},
+{
+  "app": "MrScraper",
+  "pass1": {"auth": "API key", "access": "self-serve", "mcp": "no", "verdict": "buildable"},
+  "pass2": {"auth": "API token", "access": "self-serve (free trial credits)", "mcp": "yes (official MCP Server section in docs)", "verdict": "buildable"},
+  "diff_fields": ["mcp"],
+  "note": "Only miss was assuming a smaller/newer scraping tool wouldn't have shipped an MCP server yet -- it has one.",
+  "score": "3/4"
+}
+]
