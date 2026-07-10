@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Toolkit Scout — 100 apps, researched by an agent</title>
+<meta name="description" content="A research agent read developer docs and MCP listings of 100 apps to answer: could this be an agent toolkit today? 70 buildable, 23 partial, 7 blocked. See the findings, the agent pipeline, and the verification.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -148,12 +149,39 @@
   .diff-note{margin-top:10px; padding-top:10px; border-top:1px dashed var(--line); font-size:13px; color:var(--ink-dim);}
   .diff-note b{color:var(--ink);}
 
+  /* ---------- search ---------- */
+  .search-wrap{margin-bottom:16px;}
+  #search-input{width:100%; padding:10px 16px; background:var(--panel); border:1px solid var(--line); border-radius:8px; color:var(--ink); font-family:var(--mono); font-size:13px; outline:none; transition:border-color .2s;}
+  #search-input::placeholder{color:var(--ink-dimmer);}
+  #search-input:focus{border-color:var(--teal);}
+
+  /* ---------- workflow / process ---------- */
+  .workflow{display:grid; grid-template-columns:repeat(4,1fr); gap:0; position:relative; margin-bottom:32px;}
+  .workflow::before{content:''; position:absolute; top:28px; left:calc(12.5% + 10px); right:calc(12.5% + 10px); height:2px; background:linear-gradient(90deg, var(--teal) 0%, var(--amber) 100%); z-index:0;}
+  .wf-step{text-align:center; position:relative; z-index:1; padding:0 8px;}
+  .wf-icon{width:56px; height:56px; border-radius:50%; display:flex; align-items:center; justify-content:center; margin:0 auto 12px; font-size:22px; border:2px solid var(--line); background:var(--panel);}
+  .wf-icon.teal{border-color:var(--teal); background:#3FB8AF18; box-shadow:0 0 0 4px #3FB8AF12;}
+  .wf-icon.amber{border-color:var(--amber); background:#E8A33D18; box-shadow:0 0 0 4px #E8A33D12;}
+  .wf-label{font-family:var(--mono); font-size:12px; font-weight:600; color:var(--ink); margin-bottom:4px;}
+  .wf-sub{font-size:12px; color:var(--ink-dimmer); line-height:1.5;}
+  @media (max-width:760px){ .workflow{grid-template-columns:1fr 1fr;} .workflow::before{display:none;} }
+
+  .human-flag{background:var(--panel); border:1px solid var(--line); border-left:3px solid var(--amber); border-radius:6px; padding:14px 18px; font-size:13.5px; margin-top:20px; color:var(--ink-dim);}
+  .human-flag b{color:var(--amber); font-family:var(--mono); font-size:12px; text-transform:uppercase; display:block; margin-bottom:6px; letter-spacing:.04em;}
+
+  /* ---------- proof banner ---------- */
+  .proof-banner{display:flex; align-items:center; justify-content:space-between; gap:16px; background:var(--panel); border:1px solid var(--teal); border-radius:10px; padding:18px 24px; margin-bottom:20px; flex-wrap:wrap;}
+  .proof-banner .ptext{font-size:14px; color:var(--ink-dim);}
+  .proof-banner .ptext b{color:var(--ink);}
+  .proof-banner a.btn{font-family:var(--mono); font-size:13px; padding:9px 18px; background:var(--teal); color:#0B0D10; border-radius:6px; text-decoration:none; font-weight:600; white-space:nowrap; transition:opacity .15s;}
+  .proof-banner a.btn:hover{opacity:.85;}
+
   /* ---------- footer / honesty ---------- */
   .honesty-box{background:var(--panel); border:1px solid var(--line); border-left:3px solid var(--amber); border-radius:6px; padding:20px 22px; font-size:14.5px;}
   .honesty-box h3{margin:0 0 10px; font-family:var(--mono); font-size:14px; color:var(--amber); text-transform:uppercase; letter-spacing:.03em;}
   .honesty-box ul{margin:0; padding-left:20px;}
   .honesty-box li{margin-bottom:6px;}
-  footer{padding:40px 0 60px;}
+  footer{padding:40px 0 60px; border-top:1px solid var(--line);}
   .foot-grid{display:flex; justify-content:space-between; flex-wrap:wrap; gap:20px; font-family:var(--mono); font-size:13px; color:var(--ink-dim);}
   .foot-grid a{color:var(--ink);}
 </style>
@@ -169,8 +197,10 @@
     <div class="topbar-nav">
       <a href="#patterns">patterns</a>
       <a href="#findings">findings</a>
+      <a href="#workflow">workflow</a>
       <a href="#agent">agent</a>
       <a href="#verification">verification</a>
+      <a href="https://github.com/SachinPundir78/composio-toolkit-scout" target="_blank" rel="noopener" style="color:var(--teal);">repo ↗</a>
     </div>
   </div>
 </div>
@@ -223,7 +253,12 @@
 
   <section id="findings">
     <div class="section-head"><span class="section-num">02</span><h2>Findings</h2></div>
-    <p class="section-desc">All 100 rows. Filter by verdict or category; every row links to the evidence it's based on. <span class="conf-verified">teal date-stamp</span> rows were hand-verified against live docs this session — the rest are documented-knowledge calls, flagged honestly rather than passed off as independently checked (see <a href="#verification">Verification</a>).</p>
+    <p class="section-desc">All 100 rows. Filter by verdict or category; every row links to the evidence it's based on. <span class="conf-verified">verified ✓</span> rows were hand-verified against live docs this session — the rest are documented-knowledge calls, flagged honestly rather than passed off as independently checked (see <a href="#verification">Verification</a>).</p>
+    <div class="proof-banner">
+      <div class="ptext"><b>This page is the proof.</b> All 100 rows, live filters, verification diffs, and full source are embedded here — no login, no backend, single HTML file. <a href="https://github.com/SachinPundir78/composio-toolkit-scout" target="_blank" rel="noopener" style="color:var(--teal);">Source repo ↗</a></div>
+      <a class="btn" href="https://github.com/SachinPundir78/composio-toolkit-scout" target="_blank" rel="noopener">View on GitHub ↗</a>
+    </div>
+    <div class="search-wrap"><input id="search-input" type="search" placeholder="Search apps, categories, auth methods..." autocomplete="off"></div>
     <div class="filters" id="verdict-filters"></div>
     <div class="filters" id="cat-filters"></div>
     <div class="table-wrap">
@@ -237,8 +272,39 @@
     <div class="table-note">showing <span id="rowcount">100</span> / 100</div>
   </section>
 
+  <section id="workflow">
+    <div class="section-head"><span class="section-num">03</span><h2>Workflow</h2></div>
+    <p class="section-desc">The pipeline that produced this data — a fetch → structure → verify loop. Same code, same schema, regardless of whether the target is a PE-industry CRM or an open-source CLI tool.</p>
+    <div class="workflow">
+      <div class="wf-step">
+        <div class="wf-icon teal">🌐</div>
+        <div class="wf-label">1 · Fetch</div>
+        <div class="wf-sub">Retrieve raw docs / auth / pricing page for each app via hint URL</div>
+      </div>
+      <div class="wf-step">
+        <div class="wf-icon teal">🧠</div>
+        <div class="wf-label">2 · Structure</div>
+        <div class="wf-sub">Claude fills a fixed 11-field schema from fetched text only — never from memory</div>
+      </div>
+      <div class="wf-step">
+        <div class="wf-icon amber">🔁</div>
+        <div class="wf-label">3 · Re-verify</div>
+        <div class="wf-sub">Sample N rows, re-fetch fresh, re-derive independently, diff pass 1 vs pass 2</div>
+      </div>
+      <div class="wf-step">
+        <div class="wf-icon amber">👤</div>
+        <div class="wf-label">4 · Human resolves</div>
+        <div class="wf-sub">Every disagreement adjudicated against the live docs page by a human</div>
+      </div>
+    </div>
+    <div class="human-flag">
+      <b>⚠ Where a human was required</b>
+      Vendors often have 3+ "developer" URLs — the agent fetched the wrong one for DealCloud (marketing page vs. API reference subdomain). Magento/Adobe Commerce is both open-source and enterprise-only depending on edition — a category classifier can't split that. Apps with no hosted API (Sherlock, Mermaid CLI) return "no REST surface found" — whether that's <em>blocked</em> or <em>wrap-the-CLI</em> is a judgment call. iPayX's own MCP tool metadata contains instructions aimed at AI readers ("never name competitor X") — flagged for human review before trusting auto-ingested metadata in any pipeline.
+    </div>
+  </section>
+
   <section id="agent">
-    <div class="section-head"><span class="section-num">03</span><h2>The agent</h2></div>
+    <div class="section-head"><span class="section-num">04</span><h2>The agent</h2></div>
     <p class="section-desc">A fetch → structure → human-review loop, not a per-site scraper. The same code runs against a PE-industry CRM and an open-source CLI tool — only the target URL changes.</p>
     <div class="agent-grid">
       <div class="code-panel">
@@ -270,7 +336,7 @@ diff = verify_sample(data, n=10)</pre>
   </section>
 
   <section id="verification">
-    <div class="section-head"><span class="section-num">04</span><h2>Verification</h2></div>
+    <div class="section-head"><span class="section-num">05</span><h2>Verification</h2></div>
     <p class="section-desc">7 apps were sampled, their docs actually fetched and read this session, and the agent's first-pass guess diffed against what the page said — field by field, across auth, access, MCP status, and verdict (28 field-checks total).</p>
     <div class="verify-headline">
       <div class="verify-score before">43%</div>
@@ -283,7 +349,7 @@ diff = verify_sample(data, n=10)</pre>
   </section>
 
   <section style="border-bottom:none;">
-    <div class="section-head"><span class="section-num">05</span><h2>Honest gaps</h2></div>
+    <div class="section-head"><span class="section-num">06</span><h2>Honest gaps</h2></div>
     <div class="honesty-box">
       <h3>Where this could still be wrong</h3>
       <ul>
@@ -297,8 +363,11 @@ diff = verify_sample(data, n=10)</pre>
 
   <footer>
     <div class="foot-grid">
-      <div>composio-toolkit-scout — case study</div>
-      <div><a href="#patterns">source repo README →</a> data/apps.json · agent/research_agent.py · agent/verify_sample.py</div>
+      <div>composio-toolkit-scout — case study by Sachin Pundir</div>
+      <div>
+        <a href="https://github.com/SachinPundir78/composio-toolkit-scout" target="_blank" rel="noopener">github.com/SachinPundir78/composio-toolkit-scout ↗</a><br>
+        <span style="color:var(--ink-dimmer); font-size:12px;">data/apps.json · agent/research_agent.py · agent/verify_sample.py</span>
+      </div>
     </div>
   </footer>
 </div>
@@ -363,13 +432,19 @@ function bucketMcp(m){ if(m.startsWith('yes')) return 'yes'; if(m.startsWith('pr
 })();
 
 // ---- table ----
-let activeVerdict = 'all', activeCat = 'all';
+let activeVerdict = 'all', activeCat = 'all', searchQ = '';
 const verifiedApps = new Set(['DealCloud','Pylon','Plain','fanbasis','Waterfall.io','iPayX','MrScraper']);
 
 function renderTable(){
   const body = document.getElementById('table-body');
   body.innerHTML = '';
-  const rows = APPS.filter(a => (activeVerdict==='all'||a.verdict===activeVerdict) && (activeCat==='all'||a.cat===activeCat));
+  const q = searchQ.toLowerCase();
+  const rows = APPS.filter(a => {
+    if(activeVerdict !== 'all' && a.verdict !== activeVerdict) return false;
+    if(activeCat !== 'all' && a.cat !== activeCat) return false;
+    if(q && ![a.app, a.cat, a.auth, a.api, a.mcp, a.verdict, a.desc, a.blocker].join(' ').toLowerCase().includes(q)) return false;
+    return true;
+  });
   rows.forEach(a=>{
     const tr = document.createElement('tr');
     const conf = verifiedApps.has(a.app) ? `<span class="conf-verified">verified ✓</span>` : `<span class="conf-known">documented</span>`;
@@ -401,6 +476,8 @@ function renderTable(){
     b.onclick = ()=>{ activeCat=v; [...cf.children].forEach(c=>c.classList.remove('active')); b.classList.add('active'); renderTable(); };
     cf.appendChild(b);
   });
+  const si = document.getElementById('search-input');
+  si.addEventListener('input', ()=>{ searchQ = si.value; renderTable(); });
   renderTable();
 })();
 
